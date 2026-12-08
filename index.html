@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b1c">
+  <meta name="description" content="Quantum Quest: Cosmic Explorer — an interactive space exploration project.">
+  <title>Quantum Quest | Cosmic Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* QUANTUM QUEST — COSMIC EXPLORER
+   Futuristic responsive UI. Edit the variables below to customise the theme. */
+:root {
+  --bg: #070b1c; --panel: rgba(17, 25, 54, .72); --panel-solid: #111936;
+  --text: #f4f6ff; --muted: #9aa6c8; --line: rgba(156, 174, 255, .15);
+  --cyan: #54e6ff; --violet: #a78bfa; --pink: #fa78d4;
+  --font-display: 'Orbitron', sans-serif; --font-body: 'Inter', sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; min-width: 320px; color: var(--text); background: var(--bg); font-family: var(--font-body); overflow-x: hidden; }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; }
+.space-backdrop { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 78% 12%, #17234a 0, transparent 35%), radial-gradient(ellipse at 10% 60%, #17143b 0, transparent 35%), #070b1c; }
+.stars { position: absolute; inset: -50%; background-image: radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 80px 110px,#9cecff,transparent),radial-gradient(2px 2px at 180px 50px,#fff,transparent),radial-gradient(1px 1px at 260px 180px,#b7a8ff,transparent); background-size: 310px 240px; opacity: .55; animation: drift 100s linear infinite; }
+.stars-b { transform: rotate(35deg); opacity: .28; background-size: 190px 170px; animation-duration: 150s; }
+.nebula { position: absolute; width: 55vw; height: 55vw; border-radius: 50%; filter: blur(90px); opacity: .12; }
+.nebula-one { background: #6245dc; top: 8%; left: 50%; }.nebula-two { background: #00bcd4; top: 55%; left: -25%; }
+@keyframes drift { to { transform: translate3d(90px,130px,0) rotate(15deg); } }
+.section-shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+.site-header { height: 82px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(24px, calc((100vw - 1160px)/2)); border-bottom: 1px solid var(--line); background: rgba(7,11,28,.68); backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 20; }
+.brand { display: flex; gap: 10px; align-items: center; font: 700 13px var(--font-display); letter-spacing: 1.1px; }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; color: var(--cyan); font-size: 24px; border: 1px solid rgba(84,230,255,.45); border-radius: 12px; box-shadow: 0 0 22px rgba(84,230,255,.12), inset 0 0 18px rgba(84,230,255,.08); }
+.brand-accent { color: var(--cyan); }.brand small { display: block; margin-top: 4px; font: 500 8px var(--font-body); color: var(--muted); letter-spacing: 2.7px; }
+.main-nav { display: flex; gap: 30px; }.nav-link { font-size: 12px; color: var(--muted); transition: color .2s; }.nav-link:hover,.nav-link.active { color: var(--cyan); }
+.header-cta { padding: 12px 16px; border: 1px solid rgba(84,230,255,.35); border-radius: 8px; font-size: 11px; color: var(--cyan); }.header-cta span { margin-left: 12px; }
+.menu-toggle { display: none; background: none; border: 0; font-size: 24px; }
+.hero { min-height: 690px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; position: relative; padding-block: 80px 105px; }
+.eyebrow { color: var(--cyan); font: 600 10px var(--font-display); letter-spacing: 2px; margin: 0 0 20px; }
+.status-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #6affb4; box-shadow: 0 0 12px #6affb4; }
+h1,h2,h3,p { margin-top: 0; } h1,h2 { font-family: var(--font-display); }
+h1 { font-size: clamp(38px,5vw,66px); line-height: 1.15; letter-spacing: -2px; margin-bottom: 24px; }
+.gradient-text { color: transparent; background: linear-gradient(100deg,var(--cyan),#a9a2ff 55%,var(--pink)); background-clip: text; -webkit-background-clip: text; }
+.hero-description { max-width: 490px; color: var(--muted); line-height: 1.85; font-size: 14px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 46px; padding: 0 19px; border-radius: 8px; border: 1px solid transparent; font-size: 11px; font-weight: 700; cursor: pointer; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.button:hover { transform: translateY(-2px); }.button-primary { color: #06111e; background: linear-gradient(100deg,var(--cyan),#a7a4ff); box-shadow: 0 8px 30px rgba(84,230,255,.15); }.button-primary:hover { box-shadow: 0 10px 35px rgba(84,230,255,.3); }.button-ghost { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+.hero-stats { display: flex; gap: 34px; margin-top: 58px; }.hero-stats div { display: grid; gap: 7px; }.hero-stats strong { font: 600 22px var(--font-display); color: var(--cyan); }.hero-stats span { font-size: 8px; letter-spacing: 1.2px; color: var(--muted); }
+.hero-visual { height: 450px; position: relative; display: grid; place-items: center; }.planet-hero { width: 250px; height: 250px; border-radius: 50%; position: relative; z-index: 2; background: radial-gradient(circle at 30% 25%,#c8c5ff 0,#6d6bc4 18%,#292d70 48%,#101a3f 72%); box-shadow: inset -32px -22px 45px #060b20, inset 12px 10px 28px rgba(255,255,255,.28), 0 0 65px rgba(110,108,255,.35); animation: float 6s ease-in-out infinite; }
+.planet-hero:before { content:""; position:absolute; inset: 27% -10%; border-radius:50%; border: 2px solid rgba(110,220,255,.55); transform: rotate(-22deg) scaleY(.35); box-shadow: 0 0 15px rgba(84,230,255,.3); }
+.planet-ring { position:absolute; inset: 36% -17%; border: 1px solid rgba(209,190,255,.6); border-radius:50%; transform:rotate(-22deg) scaleY(.35); }
+@keyframes float { 50% { transform: translateY(-12px); } }
+.orbit { position:absolute; border:1px solid rgba(151,169,255,.2); border-radius:50%; transform:rotate(-25deg); }.orbit-one { width:390px;height:160px; }.orbit-two { width:480px;height:220px; transform:rotate(35deg); border-style:dashed; opacity:.55; }
+.moon { position:absolute; border-radius:50%; background:linear-gradient(135deg,#c7d8ed,#4c608d); box-shadow:0 0 25px rgba(84,230,255,.25); }.moon-one { width:28px;height:28px; top:18%;right:17%; }.moon-two { width:13px;height:13px;bottom:20%;left:15%; }
+.visual-label { position:absolute; z-index:3; font:9px var(--font-display); letter-spacing:1.4px; color:#c2c9e5; }.visual-label i { display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-right:8px; }.label-top { top:15%;right:0; }.label-bottom { bottom:14%;left:8%; }.label-bottom span { color:var(--cyan); }.crosshair { position:absolute;color:var(--cyan);opacity:.6;font-size:22px; }.crosshair-one { top:24%;left:13%; }.crosshair-two { bottom:23%;right:13%; }
+.scroll-cue { position:absolute; bottom:32px; left:0; color:var(--muted); font:9px var(--font-display); letter-spacing:2px; display:flex;align-items:center;gap:12px; }.scroll-cue span { width:35px;height:1px;background:var(--cyan); }
+section:not(.hero) { padding-block: 95px; }.section-heading { display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px; }.section-heading .eyebrow { margin-bottom:13px; }.section-heading h2 { font-size:clamp(27px,3.5vw,39px);margin:0;letter-spacing:-1px; }.section-intro { max-width:310px;color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 4px; }
+.filter-row { display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:22px; }.search-box { display:flex;align-items:center;gap:10px;padding:0 14px;width:240px;height:42px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);color:var(--cyan); }.search-box input { width:100%;background:none;border:0;outline:0;color:var(--text);font-size:11px; }.filter-pills { display:flex;gap:7px;flex-wrap:wrap; }.filter-pill { background:transparent;border:1px solid var(--line);border-radius:30px;padding:10px 14px;color:var(--muted);font-size:10px;cursor:pointer; }.filter-pill.active,.filter-pill:hover { color:var(--cyan);border-color:rgba(84,230,255,.5);background:rgba(84,230,255,.06); }
+.planet-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:14px; }.planet-card { text-align:left;min-height:220px;padding:20px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(25,36,75,.68),rgba(12,18,42,.72));cursor:pointer;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,background .25s; }.planet-card:hover { transform:translateY(-5px);border-color:rgba(84,230,255,.45);background:linear-gradient(145deg,rgba(34,49,97,.8),rgba(12,18,42,.8)); }.planet-card:focus-visible,.button:focus-visible,.filter-pill:focus-visible { outline:2px solid var(--cyan);outline-offset:3px; }.planet-art { height:95px;display:grid;place-items:center;position:relative; }.planet-ball { width:70px;height:70px;border-radius:50%;box-shadow:inset -12px -8px 17px rgba(0,0,0,.4),0 0 28px var(--glow);background:var(--planet);position:relative; }.planet-ball.ringed:after { content:"";position:absolute;left:-18px;right:-18px;top:28px;height:16px;border:5px solid rgba(222,204,170,.65);border-radius:50%;transform:rotate(-18deg); }.planet-card h3 { font:600 13px var(--font-display);margin:8px 0 6px; }.planet-card p { color:var(--muted);font-size:10px;margin:0; }.planet-arrow { position:absolute;right:18px;bottom:18px;color:var(--cyan); }
+.mission-section { background:linear-gradient(180deg,rgba(13,20,47,.3),rgba(19,22,54,.48),rgba(13,20,47,.3));border-block:1px solid rgba(156,174,255,.07); }.mission-layout { display:grid;grid-template-columns:1fr 1fr;gap:18px; }.mission-feature,.progress-panel,.mission-mini,.quiz-panel { border:1px solid var(--line);border-radius:14px;background:var(--panel);backdrop-filter:blur(12px); }.mission-feature { padding:26px; }.mission-topline,.progress-header,.progress-numbers,.mission-meta { display:flex;justify-content:space-between;align-items:center; }.mission-tag,.mission-id { color:var(--cyan);font:9px var(--font-display);letter-spacing:1.2px; }.mission-id { color:var(--muted); }.mission-illustration { height:150px;position:relative;display:grid;place-items:center;overflow:hidden; }.mission-planet { width:115px;height:115px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffb18a,#b64b66 45%,#351d4e 75%);box-shadow:inset -15px -10px 25px #160f2c,0 0 45px rgba(250,120,212,.2); }.mission-orbit { position:absolute;width:240px;height:85px;border:1px solid rgba(250,120,212,.5);border-radius:50%;transform:rotate(-25deg); }.mission-ship { position:absolute;top:26px;right:24%;color:var(--cyan);transform:rotate(-25deg);font-size:24px;text-shadow:0 0 15px var(--cyan); }.mission-feature h3,.progress-panel h3,.mission-mini h3,.quiz-info h3 { font:600 18px var(--font-display);margin:10px 0; }.mission-feature>p:not(.eyebrow) { color:var(--muted);font-size:12px;line-height:1.8;max-width:470px; }.mission-meta { justify-content:flex-start;gap:24px;color:var(--muted);font-size:9px;margin:22px 0; }.mission-button { width:100%; }.mission-side { display:grid;gap:13px; }.progress-panel { padding:23px; }.progress-header h3 { margin:8px 0 0; }.progress-emblem { font-size:26px;color:var(--cyan); }.progress-numbers { justify-content:flex-start;gap:7px;margin:22px 0 12px;color:var(--muted);font-size:11px; }.progress-numbers strong { font:600 26px var(--font-display);color:var(--text); }.progress-track,.quiz-progress { height:5px;border-radius:10px;background:rgba(255,255,255,.09);overflow:hidden; }.progress-track span,.quiz-progress span { display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .4s; }.muted { color:var(--muted);font-size:10px;margin:12px 0 0; }.mission-mini { display:flex;align-items:center;gap:14px;padding:17px; }.mini-icon { flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font-size:22px; }.purple-icon { color:var(--violet);background:rgba(167,139,250,.12); }.cyan-icon { color:var(--cyan);background:rgba(84,230,255,.1); }.mission-mini>div:nth-child(2) { flex:1; }.mission-mini .mission-tag { font-size:8px; }.mission-mini h3 { font-size:12px;margin:6px 0; }.mission-mini p { color:var(--muted);font-size:10px;margin:0; }.icon-button { width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--cyan);cursor:pointer; }
+.quiz-panel { display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;padding:30px; }.quiz-info { padding:10px; }.quiz-symbol { display:grid;place-items:center;width:45px;height:45px;border:1px solid rgba(84,230,255,.35);border-radius:13px;color:var(--cyan);font:700 23px var(--font-display);margin-bottom:24px; }.quiz-info h3 { font-size:21px; }.quiz-info>p:not(.eyebrow) { color:var(--muted);font-size:12px;line-height:1.8;max-width:270px; }.quiz-score { margin-top:28px;color:var(--muted);font:9px var(--font-display);letter-spacing:1px; }.quiz-score strong { color:var(--cyan);margin-left:8px; }.quiz-card { border:1px solid var(--line);border-radius:11px;padding:23px;background:rgba(5,10,27,.35); }.quiz-progress-label { display:flex;justify-content:space-between;color:var(--muted);font:9px var(--font-display);letter-spacing:1px;margin-bottom:12px; }.quiz-progress-label span:last-child { color:var(--cyan); }.quiz-card h3 { font:600 17px var(--font-display);line-height:1.5;margin:24px 0 18px; }.quiz-options { display:grid;grid-template-columns:1fr 1fr;gap:9px; }.quiz-option { text-align:left;padding:13px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);font-size:11px;cursor:pointer; }.quiz-option:hover:not(:disabled) { border-color:var(--cyan); }.quiz-option.correct { border-color:#57e6a6;background:rgba(87,230,166,.1); }.quiz-option.incorrect { border-color:#ff7d9a;background:rgba(255,125,154,.1); }.quiz-option:disabled { cursor:default; }.quiz-feedback { min-height:18px;margin:15px 0;color:var(--muted);font-size:10px; }.quiz-next { min-width:170px; }.quiz-next:disabled { opacity:.4;cursor:not-allowed;transform:none; }
+.final-cta { text-align:center;position:relative;overflow:hidden;padding-block:110px!important; }.final-cta .eyebrow { margin-bottom:18px; }.final-cta h2 { font-size:clamp(35px,5vw,58px);line-height:1.2;margin:0 0 16px; }.final-cta>p:not(.eyebrow) { color:var(--muted);font-size:12px;margin-bottom:27px; }.cta-orb { position:absolute;width:250px;height:250px;border-radius:50%;background:#5a3ed2;filter:blur(100px);opacity:.16;left:calc(50% - 125px);top:20%;pointer-events:none; }
+.site-footer { min-height:120px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:25px;padding-block:25px; }.footer-copy p { color:var(--muted);font-size:10px;margin:5px 0; }.footer-credit { color:var(--muted);font:8px var(--font-display);letter-spacing:1px; }.footer-credit span { color:var(--cyan);margin-left:5px; }
+.planet-dialog { width:min(480px,calc(100% - 32px));border:1px solid rgba(84,230,255,.3);border-radius:16px;background:#101832;color:var(--text);padding:30px;box-shadow:0 25px 100px #000b; }.planet-dialog::backdrop { background:rgba(1,4,15,.78);backdrop-filter:blur(8px); }.dialog-close { position:absolute;right:18px;top:14px;background:none;border:0;color:var(--muted);font-size:27px;cursor:pointer; }.dialog-planet { width:95px;height:95px;border-radius:50%;margin:10px auto 25px;background:var(--planet);box-shadow:inset -15px -10px 20px #0008,0 0 35px var(--glow); }.planet-dialog .eyebrow,.planet-dialog h2 { text-align:center; }.planet-dialog h2 { font-size:25px;margin-bottom:12px; }.dialog-description { color:var(--muted);font-size:12px;line-height:1.8;text-align:center; }.dialog-facts { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px; }.fact { padding:12px;border:1px solid var(--line);border-radius:8px; }.fact span { display:block;color:var(--muted);font-size:9px;margin-bottom:6px; }.fact strong { font:11px var(--font-display); }.toast { position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);padding:12px 18px;border:1px solid rgba(84,230,255,.4);border-radius:9px;background:#111b37;color:var(--text);font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:40; }.toast.show { opacity:1;transform:translate(-50%,0); }
+@media (max-width:900px) { .main-nav { gap:16px; }.header-cta { display:none; }.hero { min-height:620px; }.planet-grid { grid-template-columns:repeat(2,1fr); }.hero-visual { transform:scale(.85); }.mission-layout { grid-template-columns:1fr; } }
+@media (max-width:650px) { .section-shell { width:min(100% - 34px,520px); }.site-header { height:70px;padding-inline:17px; }.menu-toggle { display:block;margin-left:auto;color:var(--cyan); }.main-nav { display:none;position:absolute;top:70px;left:0;right:0;padding:18px;background:#0b1229;border-bottom:1px solid var(--line);flex-direction:column;gap:18px; }.main-nav.open { display:flex; }.hero { display:flex;flex-direction:column;align-items:flex-start;padding-block:75px 95px;gap:10px; }.hero-copy { position:relative;z-index:2; }.hero-visual { width:100%;height:310px;transform:scale(.82);transform-origin:center; }.hero-stats { gap:18px;margin-top:38px; }.hero-stats span { font-size:7px; }.scroll-cue { bottom:25px; }.section-heading { display:block; }.section-intro { margin-top:14px; }.filter-row { align-items:stretch;flex-direction:column; }.search-box { width:100%; }.filter-pills { gap:6px; }.filter-pill { padding:9px 11px; }.planet-grid { gap:10px; }.planet-card { min-height:195px;padding:14px; }.planet-art { height:82px; }.planet-ball { width:62px;height:62px; }.mission-feature { padding:20px; }.quiz-panel { grid-template-columns:1fr;padding:17px;gap:15px; }.quiz-info { padding:5px; }.quiz-symbol { margin-bottom:15px; }.quiz-score { margin-top:15px; }.quiz-card { padding:17px; }.quiz-options { grid-template-columns:1fr; }.site-footer { align-items:flex-start;flex-direction:column;gap:15px;padding-block:25px; }.footer-credit { line-height:1.7; } section:not(.hero) { padding-block:70px; } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important; } }
+
+
+/* Team section: initials appear beside names, without separate number badges. */
+.goal-panel { display:flex; gap:20px; align-items:flex-start; padding:26px; margin-bottom:22px; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+.goal-icon { flex:0 0 42px; width:42px; height:42px; display:grid; place-items:center; border:1px solid rgba(84,230,255,.3); border-radius:12px; color:var(--cyan); font-size:22px; }
+.goal-panel .eyebrow { margin:0 0 9px; }.goal-panel h3 { margin:0 0 10px; font:600 17px var(--font-display); }.goal-panel p:last-child { margin:0; color:var(--muted); font-size:12px; line-height:1.8; }
+.team-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.team-card { min-width:0; padding:21px 23px; border:1px solid var(--line); border-radius:12px; background:linear-gradient(145deg,rgba(25,36,75,.68),rgba(12,18,42,.72)); transition:transform .2s,border-color .2s; }
+.team-card:hover { transform:translateY(-3px); border-color:rgba(84,230,255,.4); }
+.team-card h3 { display:flex; align-items:center; gap:12px; margin:0 0 9px; font:600 14px var(--font-display); }
+.team-initials { flex:0 0 38px; width:38px; height:38px; display:inline-grid; place-items:center; border:1px solid rgba(84,230,255,.35); border-radius:10px; background:rgba(84,230,255,.08); color:var(--cyan); font:700 11px var(--font-display); letter-spacing:.5px; }
+.team-card p { margin:0 0 0 50px; color:var(--muted); font-size:11px; }
+@media (max-width:650px) { .goal-panel { padding:19px; gap:13px; }.team-grid { grid-template-columns:1fr; }.team-card { padding:18px; } }
+
+  
+/* Planet discovery history */
+.planet-history {
+  margin: 1.25rem 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(128, 173, 255, .24);
+  border-radius: 16px;
+  background: rgba(80, 113, 174, .10);
+}
+.planet-history h3 {
+  margin: 0 0 .55rem;
+  color: #a9d7ff;
+  font-size: .95rem;
+  letter-spacing: .04em;
+}
+.planet-history p {
+  margin: 0;
+  color: #d4deef;
+  line-height: 1.65;
+  font-size: .92rem;
+}
+
+</style>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+// QUANTUM QUEST — COSMIC EXPLORER
+// Interactive features: searchable planet catalogue, detail dialog,
+// mission tracker, quiz, responsive navigation, and local progress storage.
+
+const planets = [
+  {name:"Mercury",type:"terrestrial",kind:"ROCKY PLANET",color:"radial-gradient(circle at 30% 25%,#e2d4c3,#77717c 55%,#393b51)",glow:"#a8a3b7",description:"The smallest planet in our Solar System and the closest to the Sun. Its heavily cratered surface resembles Earth's Moon.",history:"Known since ancient times and visible to the unaided eye, so it has no single discoverer. In 1631, Pierre Gassendi became the first person known to observe a transit of Mercury across the Sun.",facts:[["Distance from Sun","57.9 million km"],["Day length","58.6 Earth days"],["Year length","88 Earth days"],["Moons","0"]]},
+  {name:"Venus",type:"terrestrial",kind:"TERRESTRIAL PLANET",color:"radial-gradient(circle at 30% 25%,#ffe4a2,#c77b43 55%,#693b42)",glow:"#e7a66e",description:"Venus has a thick atmosphere rich in carbon dioxide and clouds of sulfuric acid. Its runaway greenhouse effect makes it the hottest planet.",history:"Known since ancient times, with no single discoverer. In 1610, Galileo Galilei observed the phases of Venus, providing strong evidence that Venus orbits the Sun.",facts:[["Distance from Sun","108.2 million km"],["Day length","243 Earth days"],["Year length","225 Earth days"],["Moons","0"]]},
+  {name:"Earth",type:"terrestrial",kind:"TERRESTRIAL PLANET",color:"radial-gradient(circle at 30% 25%,#9ce8ff,#2478bb 48%,#17436b)",glow:"#49c7ff",description:"Our home planet is the only world currently known to support life. Liquid water, a protective atmosphere, and a magnetic field make it special.",history:"Earth was not discovered by one person; humans have always known their home world. Nicolaus Copernicus helped transform our understanding by placing Earth among the planets orbiting the Sun in his 1543 heliocentric model.",facts:[["Distance from Sun","149.6 million km"],["Day length","23.9 hours"],["Year length","365.25 days"],["Moons","1"]]},
+  {name:"Mars",type:"terrestrial",kind:"TERRESTRIAL PLANET",color:"radial-gradient(circle at 30% 25%,#ffc18e,#c45c3d 55%,#692e36)",glow:"#ff805f",description:"Known as the Red Planet because of iron-rich dust on its surface. Mars has the largest volcano in the Solar System, Olympus Mons.",history:"Known since ancient times, with no single discoverer. Tycho Brahe made exceptionally precise observations of Mars, and Johannes Kepler used those measurements to establish that its orbit is elliptical.",facts:[["Distance from Sun","227.9 million km"],["Day length","24.6 hours"],["Year length","687 Earth days"],["Moons","2"]]},
+  {name:"Jupiter",type:"gas",kind:"GAS GIANT",color:"repeating-linear-gradient(0deg,#b77b58 0 8px,#ead0a6 8px 16px,#8e5948 16px 22px)",glow:"#e3a878",description:"The largest planet in the Solar System. Jupiter's Great Red Spot is a giant storm that has been observed for centuries.",history:"Known since ancient times, with no single discoverer. In 1610, Galileo Galilei observed Jupiter's four largest moons, showing that not everything in the heavens orbits Earth.",facts:[["Distance from Sun","778.6 million km"],["Day length","9.9 hours"],["Year length","11.86 Earth years"],["Moons","95 known"]]},
+  {name:"Saturn",type:"gas",kind:"GAS GIANT",color:"radial-gradient(circle at 30% 25%,#f5e2ae,#bd9b65 60%,#715a51)",glow:"#e9d29a",ring:true,description:"Saturn is famous for its spectacular rings, made mostly of countless pieces of ice and rock. It is less dense than water.",history:"Known since ancient times, with no single discoverer. Galileo Galilei first observed Saturn's unusual appearance through a telescope in 1610; Christiaan Huygens correctly explained its ring system in 1655.",facts:[["Distance from Sun","1.43 billion km"],["Day length","10.7 hours"],["Year length","29.4 Earth years"],["Moons","146 known"]]},
+  {name:"Uranus",type:"ice",kind:"ICE GIANT",color:"radial-gradient(circle at 30% 25%,#d1ffff,#64c5d0 60%,#337b9c)",glow:"#81edee",description:"An ice giant that rotates almost on its side. Its blue-green colour comes from methane gas in its atmosphere.",history:"Discovered as a planet by William Herschel in 1781. Earlier observers had recorded it as a star, but Herschel recognised that it was a new planet.",facts:[["Distance from Sun","2.87 billion km"],["Day length","17.2 hours"],["Year length","84 Earth years"],["Moons","28 known"]]},
+  {name:"Neptune",type:"ice",kind:"ICE GIANT",color:"radial-gradient(circle at 30% 25%,#9dbaff,#315ad0 55%,#172e75)",glow:"#688aff",description:"A distant, dark, cold world with supersonic winds. Neptune was the first planet located through mathematical prediction.",history:"Its position was mathematically predicted independently by Urbain Le Verrier and John Couch Adams after irregularities in Uranus's orbit were studied. Johann Galle, assisted by Heinrich d'Arrest, observed Neptune in 1846 near Le Verrier's predicted position.",facts:[["Distance from Sun","4.50 billion km"],["Day length","16.1 hours"],["Year length","165 Earth years"],["Moons","16 known"]]}
+];
+
+const missions = {
+  mars: {title:"Operation: Red Frontier", message:"Mission accepted: research Mars. Explore its atmosphere, surface features, and the evidence that makes it a key target for future exploration."},
+  nebula: {title:"Decode the Nebula", message:"Mission accepted: investigate nebulae. Find out how clouds of gas and dust can become stellar nurseries."},
+  moon: {title:"Moonwatch Protocol", message:"Mission accepted: observe the Moon. Learn the sequence of lunar phases and why they occur."}
+};
+const quiz = [
+  {q:"Which planet is known as the Red Planet?",options:["Venus","Mars","Jupiter","Mercury"],answer:1,explain:"Mars looks reddish because iron minerals in its soil oxidise, or rust."},
+  {q:"What is the name of the galaxy that contains our Solar System?",options:["Andromeda","Whirlpool","Milky Way","Sombrero"],answer:2,explain:"Our Solar System is located in the Milky Way, a barred spiral galaxy."},
+  {q:"Which is the largest planet in our Solar System?",options:["Saturn","Neptune","Earth","Jupiter"],answer:3,explain:"Jupiter is the largest planet by both diameter and mass."},
+  {q:"What is the name of the force that keeps planets in orbit around the Sun?",options:["Magnetism","Gravity","Friction","Electricity"],answer:1,explain:"Gravity is the attractive force between objects with mass."},
+  {q:"Which object is at the centre of our Solar System?",options:["Earth","The Moon","The Sun","Jupiter"],answer:2,explain:"The Sun is the star at the centre of our Solar System."}
+];
+
+const $ = (selector) => document.querySelector(selector);
+const planetGrid = $("#planetGrid");
+const toast = $("#toast");
+let activeFilter = "all";
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+let toastTimer;
+
+function safeRead(key, fallback) {
+  try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
+  catch { return fallback; }
+}
+function safeWrite(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); }
+  catch { showToast("Browser storage is unavailable; progress may not be saved."); }
+}
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+function renderPlanets() {
+  const query = $("#planetSearch").value.trim().toLowerCase();
+  const visible = planets.filter(p => (activeFilter === "all" || p.type === activeFilter) && p.name.toLowerCase().includes(query));
+  planetGrid.innerHTML = "";
+  if (!visible.length) {
+    planetGrid.innerHTML = '<p class="muted">No celestial objects match your search. Try another name.</p>';
+    return;
+  }
+  visible.forEach(p => {
+    const card = document.createElement("button");
+    card.className = "planet-card";
+    card.type = "button";
+    card.setAttribute("aria-label", `View ${p.name} details`);
+    card.innerHTML = `<div class="planet-art"><div class="planet-ball ${p.ring ? "ringed" : ""}" style="--planet:${p.color};--glow:${p.glow}"></div></div><h3>${p.name}</h3><p>${p.kind}</p><span class="planet-arrow">↗</span>`;
+    card.addEventListener("click", () => openPlanet(p));
+    planetGrid.appendChild(card);
+  });
+}
+function openPlanet(p) {
+  $("#dialogPlanet").style.setProperty("--planet", p.color);
+  $("#dialogPlanet").style.setProperty("--glow", p.glow);
+  $("#dialogType").textContent = p.kind;
+  $("#dialogName").textContent = p.name;
+  $("#dialogDescription").textContent = p.description;
+  $("#dialogHistory").textContent = p.history;
+  $("#dialogFacts").innerHTML = p.facts.map(([label,value]) => `<div class="fact"><span>${label}</span><strong>${value}</strong></div>`).join("");
+  $("#planetDialog").showModal();
+}
+
+function updateMissions() {
+  const completed = safeRead("qq_completed_missions", []);
+  $("#completedCount").textContent = completed.length;
+  $("#missionProgress").style.width = `${Math.min(100, completed.length / 3 * 100)}%`;
+  $("#progressMessage").textContent = completed.length === 3 ? "All missions complete. Outstanding exploration, commander!" : `${3 - completed.length} mission${3 - completed.length === 1 ? "" : "s"} remaining in your current flight log.`;
+}
+function acceptMission(id) {
+  const mission = missions[id];
+  if (!mission) return;
+  const completed = safeRead("qq_completed_missions", []);
+  if (completed.includes(id)) {
+    showToast(`${mission.title} is already in your flight log.`);
+    return;
+  }
+  completed.push(id);
+  safeWrite("qq_completed_missions", completed);
+  updateMissions();
+  showToast(`Mission accepted: ${mission.title}`);
+  // For this starter project, accepting a mission logs it as completed.
+  // Replace this with a separate active/completed state when building full mission workflows.
+}
+
+function updateBestScore() {
+  const best = safeRead("qq_best_quiz_score", 0);
+  $("#bestScore").textContent = `${best} / 5`;
+}
+function renderQuestion() {
+  const item = quiz[currentQuestion];
+  answered = false;
+  $("#questionCount").textContent = `QUESTION ${String(currentQuestion + 1).padStart(2,"0")} / 05`;
+  $("#quizPoints").textContent = "+100 XP";
+  $("#quizProgressBar").style.width = `${currentQuestion / quiz.length * 100}%`;
+  $("#quizQuestion").textContent = item.q;
+  $("#quizFeedback").textContent = "Select an answer to continue.";
+  $("#quizNext").disabled = true;
+  $("#quizNext").textContent = currentQuestion === quiz.length - 1 ? "See Results →" : "Next Question →";
+  const options = $("#quizOptions");
+  options.innerHTML = "";
+  item.options.forEach((option,index) => {
+    const button = document.createElement("button");
+    button.className = "quiz-option";
+    button.type = "button";
+    button.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+    button.addEventListener("click", () => chooseAnswer(index));
+    options.appendChild(button);
+  });
+}
+function chooseAnswer(index) {
+  if (answered) return;
+  answered = true;
+  const item = quiz[currentQuestion];
+  const buttons = [...document.querySelectorAll(".quiz-option")];
+  buttons.forEach((button,i) => {
+    button.disabled = true;
+    if (i === item.answer) button.classList.add("correct");
+    if (i === index && i !== item.answer) button.classList.add("incorrect");
+  });
+  if (index === item.answer) {
+    score++;
+    $("#quizFeedback").textContent = `Correct! ${item.explain}`;
+  } else {
+    $("#quizFeedback").textContent = `Not quite. ${item.explain}`;
+  }
+  $("#quizNext").disabled = false;
+}
+function nextQuestion() {
+  if (!answered) return;
+  if (currentQuestion < quiz.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    const best = Math.max(score, safeRead("qq_best_quiz_score", 0));
+    safeWrite("qq_best_quiz_score", best);
+    updateBestScore();
+    $("#quizQuestion").textContent = `Mission complete — you scored ${score} out of ${quiz.length}!`;
+    $("#quizOptions").innerHTML = "";
+    $("#quizFeedback").textContent = score === 5 ? "Perfect score, commander. Your cosmic knowledge is stellar!" : "Great effort. Review the explanations and try again to improve your score.";
+    $("#quizProgressBar").style.width = "100%";
+    $("#questionCount").textContent = "QUIZ COMPLETE";
+    $("#quizNext").disabled = false;
+    $("#quizNext").textContent = "Try Again ↻";
+    $("#quizNext").dataset.restart = "true";
+    return;
+  }
+}
+function restartQuiz() {
+  currentQuestion = 0; score = 0;
+  delete $("#quizNext").dataset.restart;
+  renderQuestion();
+}
+
+$("#planetSearch").addEventListener("input", renderPlanets);
+document.querySelectorAll(".filter-pill").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    activeFilter = button.dataset.filter;
+    renderPlanets();
+  });
+});
+$("#dialogClose").addEventListener("click", () => $("#planetDialog").close());
+$("#planetDialog").addEventListener("click", event => {
+  if (event.target === $("#planetDialog")) $("#planetDialog").close();
+});
+document.querySelectorAll("[data-mission]").forEach(button => button.addEventListener("click", () => acceptMission(button.dataset.mission)));
+$("#quizNext").addEventListener("click", () => {
+  if ($("#quizNext").dataset.restart === "true") restartQuiz();
+  else nextQuestion();
+});
+$("#menuToggle").addEventListener("click", () => {
+  const nav = $("#mainNav");
+  const open = nav.classList.toggle("open");
+  $("#menuToggle").setAttribute("aria-expanded", String(open));
+});
+document.querySelectorAll(".nav-link").forEach(link => link.addEventListener("click", () => {
+  $("#mainNav").classList.remove("open");
+  $("#menuToggle").setAttribute("aria-expanded", "false");
+  document.querySelectorAll(".nav-link").forEach(item => item.classList.remove("active"));
+  link.classList.add("active");
+}));
+
+renderPlanets();
+updateMissions();
+updateBestScore();
+renderQuestion();
+
+
+  });
+  </script>
+</head>
+<body>
+  <div class="space-backdrop" aria-hidden="true">
+    <div class="stars stars-a"></div><div class="stars stars-b"></div>
+    <div class="nebula nebula-one"></div><div class="nebula nebula-two"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Quantum Quest home">
+      <span class="brand-mark">✦</span>
+      <span>QUANTUM<span class="brand-accent"> QUEST</span><small>COSMIC EXPLORER</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#universe" class="nav-link">Universe</a>
+      <a href="#missions" class="nav-link">Missions</a>
+      <a href="#academy" class="nav-link">Cosmic Academy</a>
+      <a href="#about" class="nav-link">About</a>
+    </nav>
+    <a class="header-cta" href="#missions">Enter Mission Control <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> DEEP SPACE NETWORK · ONLINE</p>
+        <h1>THE UNIVERSE<br>IS YOUR <span class="gradient-text">PLAYGROUND.</span></h1>
+        <p class="hero-description">Chart your course through distant worlds, uncover the mysteries of galaxies, and expand your cosmic knowledge. Your exploration begins here.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#universe">Start Exploring <span>↗</span></a>
+          <a class="button button-ghost" href="#academy">Enter the Academy</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>08</strong><span>PLANETS TO DISCOVER</span></div>
+          <div><strong>∞</strong><span>WONDERS TO EXPLORE</span></div>
+          <div><strong>01</strong><span>MISSION: CURIOSITY</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of a glowing planet in space">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="planet planet-hero"><span class="planet-ring"></span></div>
+        <div class="moon moon-one"></div><div class="moon moon-two"></div>
+        <div class="visual-label label-top"><i></i> EXOPLANET / QX-01</div>
+        <div class="visual-label label-bottom">SECTOR 07 <span>·</span> UNKNOWN TERRITORY</div>
+        <div class="crosshair crosshair-one">+</div><div class="crosshair crosshair-two">+</div>
+      </div>
+      <a class="scroll-cue" href="#universe"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="section-shell universe-section" id="universe">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / CELESTIAL DATABASE</p><h2>Explore the <span class="gradient-text">Universe</span></h2></div>
+        <p class="section-intro">Select a destination to access its cosmic data file.</p>
+      </div>
+      <div class="filter-row">
+        <label class="search-box"><span>⌕</span><input id="planetSearch" type="search" placeholder="Search planets..." aria-label="Search planets"></label>
+        <div class="filter-pills" role="group" aria-label="Filter celestial bodies">
+          <button class="filter-pill active" data-filter="all">All Objects</button>
+          <button class="filter-pill" data-filter="terrestrial">Terrestrial</button>
+          <button class="filter-pill" data-filter="gas">Gas Giants</button>
+          <button class="filter-pill" data-filter="ice">Ice Giants</button>
+        </div>
+      </div>
+      <div class="planet-grid" id="planetGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="mission-section" id="missions">
+      <div class="section-shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / FLIGHT OPERATIONS</p><h2>Active <span class="gradient-text">Missions</span></h2></div>
+          <p class="section-intro">Every discovery starts with a mission. Choose one and log your progress.</p>
+        </div>
+        <div class="mission-layout">
+          <article class="mission-feature">
+            <div class="mission-topline"><span class="mission-tag">FEATURED MISSION</span><span class="mission-id">QX-M01</span></div>
+            <div class="mission-illustration"><div class="mission-planet"></div><div class="mission-ship">➤</div><div class="mission-orbit"></div></div>
+            <p class="eyebrow">EXPLORATION / BEGINNER</p>
+            <h3>Operation: Red Frontier</h3>
+            <p>Prepare a research briefing on Mars. Investigate its atmosphere, surface, and the evidence that makes it a key target for exploration.</p>
+            <div class="mission-meta"><span>◷ 20–30 MIN</span><span>✧ 150 XP</span></div>
+            <button class="button button-primary mission-button" data-mission="mars">Accept Mission <span>↗</span></button>
+          </article>
+          <div class="mission-side">
+            <div class="progress-panel">
+              <div class="progress-header"><div><p class="eyebrow">YOUR FLIGHT LOG</p><h3>Mission Progress</h3></div><span class="progress-emblem">✦</span></div>
+              <div class="progress-numbers"><strong id="completedCount">0</strong><span> / 3 missions completed</span></div>
+              <div class="progress-track"><span id="missionProgress"></span></div>
+              <p class="muted" id="progressMessage">Your journey is just beginning, explorer.</p>
+            </div>
+            <article class="mission-mini">
+              <div class="mini-icon purple-icon">◉</div><div><span class="mission-tag">RESEARCH / INTERMEDIATE</span><h3>Decode the Nebula</h3><p>Discover how stars form inside nebulae.</p></div>
+              <button class="icon-button" data-mission="nebula" aria-label="Accept Decode the Nebula">↗</button>
+            </article>
+            <article class="mission-mini">
+              <div class="mini-icon cyan-icon">⌁</div><div><span class="mission-tag">OBSERVATION / BEGINNER</span><h3>Moonwatch Protocol</h3><p>Learn the phases of Earth's Moon.</p></div>
+              <button class="icon-button" data-mission="moon" aria-label="Accept Moonwatch Protocol">↗</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell academy-section" id="academy">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / KNOWLEDGE TRANSMISSION</p><h2>Cosmic <span class="gradient-text">Academy</span></h2></div>
+        <p class="section-intro">Test your knowledge and earn your place among the stars.</p>
+      </div>
+      <div class="quiz-panel">
+        <div class="quiz-info"><span class="quiz-symbol">?</span><p class="eyebrow">QUICK KNOWLEDGE CHECK</p><h3>Ready for launch?</h3><p>Answer a short astronomy question. Learn something new with every attempt.</p><div class="quiz-score">BEST SCORE <strong id="bestScore">0 / 5</strong></div></div>
+        <div class="quiz-card">
+          <div class="quiz-progress-label"><span id="questionCount">QUESTION 01 / 05</span><span id="quizPoints">+100 XP</span></div>
+          <div class="quiz-progress"><span id="quizProgressBar"></span></div>
+          <h3 id="quizQuestion">Which planet is known as the Red Planet?</h3>
+          <div class="quiz-options" id="quizOptions"></div>
+          <p class="quiz-feedback" id="quizFeedback" aria-live="polite">Select an answer to continue.</p>
+          <button class="button button-primary quiz-next" id="quizNext" disabled>Next Question <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta section-shell">
+      <div class="cta-orb" aria-hidden="true"></div>
+      <p class="eyebrow">THE COSMOS IS CALLING</p>
+      <h2>STAY CURIOUS.<br><span class="gradient-text">GO BEYOND.</span></h2>
+      <p>One small step into the unknown can lead to a universe of discoveries.</p>
+      <a href="#home" class="button button-primary">Return to Mission Control ↑</a>
+    </section>
+  </main>
+
+  <section class="about-section section-shell" id="about">
+    <div class="section-heading">
+      <div><p class="eyebrow">04 / OUR CREW & MISSION</p><h2>Meet Team <span class="gradient-text">Quantum Quest</span></h2></div>
+      <p class="section-intro">A curious team bringing the universe closer through creativity, science, and technology.</p>
+    </div>
+    <div class="goal-panel">
+      <div class="goal-icon">✦</div>
+      <div>
+        <p class="eyebrow">OUR GOAL</p>
+        <h3>Make the universe easier to explore.</h3>
+        <p>Our goal is to create an engaging, interactive, and educational space-exploration website that inspires students to learn about astronomy. Through planet discovery, cosmic facts, quizzes, and missions, we want to make science more accessible, enjoyable, and exciting while developing our skills in web design and programming.</p>
+      </div>
+    </div>
+    <div class="team-grid">
+      <article class="team-card"><h3><span class="team-initials">NO</span> Namit Oberoi</h3><p>Team Leader</p></article>
+      <article class="team-card"><h3><span class="team-initials">SG</span> Saksham Goyal</h3><p>Programmer</p></article>
+      <article class="team-card"><h3><span class="team-initials">AS</span> Arjun Shekhawat</h3><p>Designer</p></article>
+      <article class="team-card"><h3><span class="team-initials">CM</span> Chitrarth Malhotra</h3><p>Website Analyst</p></article>
+    </div>
+  </section>
+
+  <footer class="site-footer section-shell" id="about">
+    <a class="brand" href="#home"><span class="brand-mark">✦</span><span>QUANTUM<span class="brand-accent"> QUEST</span><small>COSMIC EXPLORER</small></span></a>
+    <div class="footer-copy"><p>Exploration through curiosity, science, and technology.</p><p>Powered by Team Quantum Quest.</p><p>College / School Project · Advanced Front-End Demo</p></div>
+    <div class="footer-credit">DESIGNED FOR THE NEXT GENERATION OF EXPLORERS <span>✦</span></div>
+  </footer>
+
+  <dialog class="planet-dialog" id="planetDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close details">×</button>
+    <div class="dialog-planet" id="dialogPlanet"></div>
+    <p class="eyebrow" id="dialogType">CELESTIAL DATABASE</p>
+    <h2 id="dialogName">Planet name</h2>
+    <p class="dialog-description" id="dialogDescription"></p>
+    <section class="planet-history" aria-labelledby="dialogHistoryTitle">
+      <h3 id="dialogHistoryTitle">Discovery &amp; the Scientists</h3>
+      <p id="dialogHistory"></p>
+    </section>
+    <div class="dialog-facts" id="dialogFacts"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
